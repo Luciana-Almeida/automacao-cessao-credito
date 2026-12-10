@@ -26,10 +26,10 @@ flowchart LR
 ```
 
 1. **Buscar o processo:** o negociador digita o número do processo. A ferramenta consulta o sistema de gestão da empresa e traz os dados do processo e das partes.
-2. **Montar os cedentes:** ele escolhe quem vai assinar, puxando as partes e advogados direto do processo, também sendo possível inserir outras partes manualmente, como interveninente anuente, por exemplo, que não é parte do processo, mas precisa assinar os documentos de cessão. A regra de negócio já classifica cada cedente como parte, advogado ou interveniente anuente e esta já traz a lista padronizada de documentos necessários daquele tipo de cedente. O negociador só ajusta o que for exceção: torna um documento opcional ou pede um extra para um caso específico.
+2. **Montar os cedentes:** ele escolhe quem vai assinar, puxando as partes e advogados direto do processo, também sendo possível inserir outras partes manualmente, como interveniente anuente, por exemplo, que não é parte do processo, mas precisa assinar os documentos de cessão. A regra de negócio já classifica cada cedente como parte, advogado ou interveniente anuente e esta já traz a lista padronizada de documentos necessários daquele tipo de cedente. O negociador só ajusta o que for exceção: torna um documento opcional ou pede um extra para um caso específico.
 3. **Enviar o link:** cada coleta ganha um link exclusivo, enviado por e-mail ao cliente.
 4. **Portal do cliente:** o cliente abre o link, preenche os dados de qualificação, os dados bancários e faz upload dos documentos necessários, tudo numa página só.
-5. **Resumo e aviso:** ao enviar, um PDF-resumo é gerado automaticamente, os arquivos vão para o Drive e a equipe jurídica recebe um e-mail que um novo processo está em vias de aquisição.
+5. **Resumo e aviso:** ao enviar, um PDF-resumo é gerado automaticamente, os arquivos vão para o Drive e a equipe jurídica recebe um e-mail avisando que um novo processo está em vias de aquisição.
 6. **Gerar os documentos:** o time jurídico localiza o cadastro concluído, confere os documentos recebidos e gera, num clique, o contrato e a declaração de cessão, a partir de modelos no formato Google Docs.
 7. **Gestão:** um painel permite localizar cadastros, corrigir dados preenchidos e gerar de novo o PDF-resumo, sem refazer o fluxo.
 
