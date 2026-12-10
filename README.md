@@ -10,7 +10,7 @@ Para comprar um crédito judicial, a empresa precisa de um contrato de cessão a
 
 - o negociador pedia dados e documentos por e-mail ou aplicativo de mensagem;
 - os arquivos chegavam espalhados, incompletos ou fora do padrão;
-- os dados eram copiados para o modelo do contrato, campo por campo;
+- os dados eram preenchidos em um modelo do contrato e declaração de cessão, campo por campo;
 - dados pessoais e documentos dos clientes circulavam por canais sem controle, o que era um risco à segurança das informações.
 
 ## O fluxo
@@ -26,11 +26,11 @@ flowchart LR
 ```
 
 1. **Buscar o processo:** o negociador digita o número do processo. A ferramenta consulta o sistema de gestão da empresa e traz os dados do processo e das partes.
-2. **Montar os cedentes:** ele escolhe quem vai assinar, puxando as partes e advogados direto do processo ou adicionando à mão, e classifica cada um como parte, advogado ou interveniente anuente. A classificação já traz a lista padronizada de documentos daquele tipo de cedente. O negociador só ajusta o que for exceção: torna um documento opcional ou pede um extra para um caso específico.
+2. **Montar os cedentes:** ele escolhe quem vai assinar, puxando as partes e advogados direto do processo, também sendo possível inserir outras partes manualmente, como interveninente anuente, por exemplo, que não é parte do processo, mas precisa assinar os documentos de cessão. A regra de negócio já classifica cada cedente como parte, advogado ou interveniente anuente e esta já traz a lista padronizada de documentos necessários daquele tipo de cedente. O negociador só ajusta o que for exceção: torna um documento opcional ou pede um extra para um caso específico.
 3. **Enviar o link:** cada coleta ganha um link exclusivo, enviado por e-mail ao cliente.
-4. **Portal do cliente:** o cliente abre o link, preenche os dados de qualificação e os dados bancários e envia os documentos pedidos, tudo numa página só.
-5. **Resumo e aviso:** ao enviar, um PDF-resumo é gerado automaticamente, os arquivos vão para o Drive e a equipe jurídica recebe um e-mail.
-6. **Gerar os documentos:** o negociador localiza o cadastro concluído e gera, num clique, o contrato de cessão e a declaração, a partir de modelos do Google Docs.
+4. **Portal do cliente:** o cliente abre o link, preenche os dados de qualificação, os dados bancários e faz upload dos documentos necessários, tudo numa página só.
+5. **Resumo e aviso:** ao enviar, um PDF-resumo é gerado automaticamente, os arquivos vão para o Drive e a equipe jurídica recebe um e-mail que um novo processo está em vias de aquisição.
+6. **Gerar os documentos:** o time jurídico localiza o cadastro concluído, confere os documentos recebidos e gera, num clique, o contrato e a declaração de cessão, a partir de modelos no formato Google Docs.
 7. **Gestão:** um painel permite localizar cadastros, corrigir dados preenchidos e gerar de novo o PDF-resumo, sem refazer o fluxo.
 
 ## Como a ferramenta consulta o sistema de gestão (API)
@@ -99,9 +99,9 @@ sequenceDiagram
 ## Decisões de projeto
 
 - **O processo interno virou regra da ferramenta.** Mapeei como as equipes comercial e jurídica já conduziam cada cessão e automatizei esse processo, sem inventar um fluxo novo. Por isso o formulário tem regras próprias e os documentos pedidos são padronizados por tipo de cedente (parte, advogado ou interveniente anuente): o negociador não precisa lembrar o que pedir a cada um.
-- **Ferramentas que a equipe já usava.** Google Apps Script, Docs, Drive, Sheets e Gmail: nada para instalar, nenhum servidor para manter, e os documentos gerados ficam onde a equipe já trabalha.
+- **Ferramentas que a equipe já usava e que estavam disponíveis no Google Workspace.** Google Apps Script, Docs, Drive, Sheets e Gmail: nada para instalar, nenhum servidor para manter, e os documentos gerados ficam onde a equipe já trabalha.
 - **Link de uso único.** Cada coleta tem um identificador aleatório. Depois do envio, o link deixa de funcionar e quem tentar abrir de novo vê um aviso de acesso negado.
-- **Contrato a partir de modelo, não de código.** O texto jurídico fica em modelos do Google Docs com marcações entre colchetes (por exemplo, `[NOME_CEDENTE]`). O jurídico ajusta a redação sem depender de mim, e a ferramenta só preenche os campos.
+- **Contrato a partir de modelo, não de código.** O texto jurídico fica em modelos do Google Docs com marcações entre colchetes (por exemplo, `[NOME_CEDENTE]`). O jurídico ajusta a redação, caso necessário, e a ferramenta preenche todos os campos dos documentos de cessão de crédito.
 - **Segredos fora do código.** A senha do sistema de gestão fica guardada nas propriedades do script. IDs de produção e dados da equipe ficam num arquivo de configuração que nunca entra no controle de versão.
 - **Menos consultas ao sistema de gestão.** O login fica guardado por 50 minutos, para a ferramenta não autenticar a cada busca.
 - **Histórico em planilha.** Cada coleta registra o início e a conclusão numa planilha, que serve de histórico de atendimentos e de base para a gestão.
@@ -109,7 +109,8 @@ sequenceDiagram
 ## Resultado
 
 - O negociador deixou de copiar dados à mão: os dados que o cliente preenche são os mesmos que vão para o contrato.
-- O cliente envia tudo de uma vez, num formato padronizado.
+- O cliente envia tudo de uma vez de forma padronizada.
+- Os documentos ficam salvos e nomeados em formato padrão no Google Drive.
 - O jurídico é avisado no momento em que a documentação chega.
 - **O fluxo virou produto:** depois de validado no uso diário, ele serviu de referência para o time de desenvolvimento, que o reimplementou na plataforma da empresa.
 
